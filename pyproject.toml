@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools >= 77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flash-retr"
+description = "Exact top-k retrieval over learned-sparse and BM25 impact indexes on GPUs"
+requires-python = ">=3.9"
+authors = [
+  {name = "Sean MacAvaney", email = "sean.macavaney@glasgow.ac.uk"},
+]
+maintainers = [
+  {name = "Sean MacAvaney", email = "sean.macavaney@glasgow.ac.uk"},
+]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Text Processing :: Indexing",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+keywords = ["information retrieval", "sparse retrieval", "SPLADE", "BM25", "GPU", "CUDA", "PyTerrier"]
+dynamic = ["version"]
+dependencies = [
+  "numba>=0.57",   # indexing only: graph bisection (bp.py) on the CPU, multithreaded
+  "numpy",
+  "pandas",
+  "pyarrow",
+  "npids>=1.1.0",
+  "python-terrier>=0.13",
+  "pyterrier-alpha>=0.16",
+]
+
+[project.urls]
+Repository = "https://github.com/seanmacavaney/flash-retr"
+Issues = "https://github.com/seanmacavaney/flash-retr/issues"
+
+[project.optional-dependencies]
+nvrtc = ["nvidia-cuda-nvrtc-cu12"]
+opencl = ["pyopencl"]
+metal = ["pyobjc-framework-Metal"]
+test = ["pytest"]
+
+[tool.setuptools.dynamic]
+version = {attr = "flash_retr.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["flash_retr*"]
+
+[tool.setuptools.package-data]
+"flash_retr.cuda" = ["*.cu", "*.h"]
+"flash_retr.opencl" = ["*.cl"]
+"flash_retr.metal" = ["*.metal"]
+
+[project.entry-points."pyterrier.artifact"]
+"sparse_index.flash" = "flash_retr:FlashIndex"
+"sparse_index.gass" = "flash_retr:FlashIndex"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

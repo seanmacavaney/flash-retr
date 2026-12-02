@@ -1,0 +1,74 @@
+# Builds the sdist and the (pure-Python) wheel, install-tests the wheel, and publishes both to PyPI
+# (trusted publishing, environment "pypi") when a v* tag is pushed.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pipx run build
+      - run: pipx run twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4   # python-terrier
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - run: pip install dist/*.whl pytest
+      # from a copy of the tests, so that they import the installed wheel and not the source tree
+      - run: |
+          cp -r tests "$RUNNER_TEMP/tests"
+          cd "$RUNNER_TEMP"
+          python -c "import flash_retr, sys; print(flash_retr.__version__, flash_retr.__file__, sys.version)"
+          python -c "from importlib.resources import files; assert files('flash_retr.cuda').joinpath('kernels.cu').is_file()"
+          python -m pytest -q tests
+
+  publish:
+    needs: [build, test]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/flash-retr/${{ steps.version.outputs.version }}
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - id: version
+        run: |
+          ls -l dist
+          version="${GITHUB_REF_NAME#v}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          # the tag must match the version the packages were built with
+          ls dist/flash_retr-"$version".tar.gz dist/flash_retr-"$version"-py3-none-any.whl
+      - uses: pypa/gh-action-pypi-publish@release/v1
