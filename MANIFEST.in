@@ -1,0 +1,1 @@
+recursive-include flash_retr/pt_docs *.rst

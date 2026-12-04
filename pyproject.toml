@@ -52,6 +52,7 @@ version = {attr = "flash_retr.__version__"}
 include = ["flash_retr*"]
 
 [tool.setuptools.package-data]
+"flash_retr" = ["pt_docs/*.rst"]
 "flash_retr.cuda" = ["*.cu", "*.h"]
 "flash_retr.opencl" = ["*.cl"]
 "flash_retr.metal" = ["*.metal"]
