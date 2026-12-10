@@ -23,11 +23,11 @@ a `pt.Transformer`.
 ## Install
 
 ```bash
-pip install "flash-retr[pyterrier]"
+pip install "flash_retr[pyterrier]"
 ```
 
 The `pyterrier` extra adds PyTerrier, pandas and pyarrow: DataFrame retrieval, pipelines, and `from_hf` / `to_hf`.
-Without it (`pip install flash-retr`), the core API (`FlashIndex`, `build`, `retriever()`, `search`, `search_ids`) still
+Without it (`pip install flash_retr`), the core API (`FlashIndex`, `build`, `retriever()`, `search`, `search_ids`) still
 works, and the PyTerrier-only parts raise an `ImportError`.
 
 Requirements:
@@ -35,12 +35,12 @@ Requirements:
 - **NVIDIA (CUDA)**: a GPU of the Ampere generation or newer (RTX 30xx / A-series and later; `scan` needs their
   larger shared memory, `bm` also runs on older cards) with a recent driver, and something to compile the kernels with at first use: either a CUDA toolkit's `nvcc` (found through
   `$FLASH_RETR_NVCC`, `$CUDA_HOME/bin`, `PATH` or `/usr/local/cuda*`), or the NVRTC wheel:
-  `pip install flash-retr[nvrtc]`. Compiled kernels are cached in `~/.cache/flash-retr-cuda`
+  `pip install flash_retr[nvrtc]`. Compiled kernels are cached in `~/.cache/flash-retr-cuda`
   (`$FLASH_RETR_CUDA_CACHE`). Device memory, streams and launches go straight through the CUDA driver
   (`libcuda`), so the driver is all the runtime needs.
 - **AMD (HIP)**, experimental: [numba-hip](https://github.com/ROCm/numba-hip) and ROCm (`hipcc` or `libhiprtc`).
-- **OpenCL** (any OpenCL 1.2 device): `pip install flash-retr[opencl]`.
-- **Apple GPUs (Metal)**: `pip install flash-retr[metal]`.
+- **OpenCL** (any OpenCL 1.2 device): `pip install flash_retr[opencl]`.
+- **Apple GPUs (Metal)**: `pip install flash_retr[metal]`.
 
 Building an index needs no GPU.
 

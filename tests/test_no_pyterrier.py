@@ -15,7 +15,7 @@ for call in (lambda: FlashIndex.from_hf('x/y'), lambda: idx.to_hf('x/y'), lambda
     try:
         call()
     except ImportError as e:
-        assert 'flash-retr[pyterrier]' in str(e), e
+        assert 'flash_retr[pyterrier]' in str(e), e
     else:
         raise AssertionError('expected ImportError')
 print('ok')
