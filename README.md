@@ -23,8 +23,12 @@ a `pt.Transformer`.
 ## Install
 
 ```bash
-pip install flash-retr
+pip install "flash-retr[pyterrier]"
 ```
+
+The `pyterrier` extra adds PyTerrier, pandas and pyarrow: DataFrame retrieval, pipelines, and `from_hf` / `to_hf`.
+Without it (`pip install flash-retr`), the core API (`FlashIndex`, `build`, `retriever()`, `search`, `search_ids`) still
+works, and the PyTerrier-only parts raise an `ImportError`.
 
 Requirements:
 

@@ -4,10 +4,9 @@ import warnings
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
-import pyterrier as pt
-import pyterrier_alpha as pta
 from npids import Lookup
+
+from . import _pt as pt
 
 from .consts import BM_UNIT, BM_UNIT_MAX, BM_UNITS_MAX, HIST_SIZE, SORT_CAPACITY
 from .vocab import open_vocab
@@ -79,6 +78,7 @@ class FlashIndex(pt.Artifact, pt.Transformer):
         return MultiDeviceRetriever(self, devices, num_results=num_results, **kwargs)
 
     def transform(self, inp):
+        pt.require('FlashIndex.transform')
         return self.retriever()(inp)
 
     def delete(self, docnos=None, *, doc_ids=None):
@@ -704,6 +704,9 @@ class FlashRetriever(pt.Transformer):
     # -- pyterrier / lsr_benchmark entry points ----------------------------------------------------------------------
 
     def transform(self, inp):
+        pt.require('FlashRetriever.transform')
+        import pandas as pd
+        import pyterrier_alpha as pta
         qids, counts, all_dids, all_scores = [], [], [], []
         pta.validate.query_frame(inp, ['query_toks'])
         recs = list(inp.itertuples())
@@ -727,6 +730,7 @@ class FlashRetriever(pt.Transformer):
     def _docnos(self, dids):
         """Docnos of internal doc indices as a pyarrow-backed string array, decoded in one batch as raw (offsets, data)
         buffers."""
+        import pandas as pd
         import pyarrow as pa
         n = len(dids)
         if n == 0:
