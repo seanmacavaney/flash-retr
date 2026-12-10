@@ -1,6 +1,6 @@
 """Optional PyTerrier integration.
 
-With PyTerrier installed (``pip install "flash-retr[pyterrier]"``), the classes here are PyTerrier's own
+With PyTerrier installed (``pip install "flash_retr[pyterrier]"``), the classes here are PyTerrier's own
 ``Transformer``, ``Indexer`` and ``Artifact``, so FlashIndex and the retrievers are ordinary PyTerrier transformers and
 artifacts. Without it, they are minimal stand-ins: the core API (``FlashIndex(path)``, ``indexer().index()``,
 ``build``, ``retriever()``, ``search``, ``search_ids``, ``search_ids_batch``) works, and the PyTerrier-only parts
@@ -19,7 +19,7 @@ HAS_PYTERRIER = _pt is not None
 def require(what):
     """Raise an ImportError naming ``what`` unless PyTerrier is installed."""
     if not HAS_PYTERRIER:
-        raise ImportError(f'{what} requires PyTerrier; install it with: pip install "flash-retr[pyterrier]"')
+        raise ImportError(f'{what} requires PyTerrier; install it with: pip install "flash_retr[pyterrier]"')
 
 
 if HAS_PYTERRIER:

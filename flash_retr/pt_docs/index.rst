@@ -23,9 +23,9 @@ Installation
 -------------------------------------------------
 
 .. code-block:: console
-   :caption: Install ``flash-retr`` with ``pip``
+   :caption: Install ``flash_retr`` with ``pip``
 
-   pip install "flash-retr[pyterrier]"
+   pip install "flash_retr[pyterrier]"
 
 The ``pyterrier`` extra is needed for use with PyTerrier (DataFrame retrieval, pipelines, ``from_hf`` / ``to_hf``).
 
@@ -44,16 +44,16 @@ when such a GPU is visible, otherwise OpenCL) or with the ``implementation`` opt
      - ``'cuda'``
      - A GPU of the Ampere generation or newer (RTX 30xx / A-series and later; ``'scan'`` needs their larger shared
        memory, ``'bm'`` also runs on older cards) with a recent driver, and something to compile the kernels with
-       at first use: either a CUDA toolkit's ``nvcc`` or the NVRTC wheel (``pip install flash-retr[nvrtc]``).
+       at first use: either a CUDA toolkit's ``nvcc`` or the NVRTC wheel (``pip install flash_retr[nvrtc]``).
    * - AMD GPUs (HIP), experimental
      - ``'hip'``
      - `numba-hip <https://github.com/ROCm/numba-hip>`__ and ROCm (``hipcc`` or ``libhiprtc``).
    * - OpenCL
      - ``'opencl'``
-     - Any OpenCL 1.2 device, including CPU runtimes such as PoCL: ``pip install flash-retr[opencl]``.
+     - Any OpenCL 1.2 device, including CPU runtimes such as PoCL: ``pip install flash_retr[opencl]``.
    * - Apple GPUs (Metal)
      - ``'metal'``
-     - ``pip install flash-retr[metal]``.
+     - ``pip install flash_retr[metal]``.
 
 With CUDA, ``nvcc`` is found through ``$FLASH_RETR_NVCC``, ``$CUDA_HOME/bin``, ``PATH`` or ``/usr/local/cuda*``.
 Compiled kernels are cached in ``~/.cache/flash-retr-cuda`` (``$FLASH_RETR_CUDA_CACHE``). Device memory, streams and
