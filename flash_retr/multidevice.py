@@ -13,8 +13,8 @@ BND_SHIFT).
 import ctypes
 
 import numpy as np
-import pyterrier as pt
 
+from . import _pt as pt
 from . import tiled as tl
 from .index import FlashRetriever, prefix_tiles
 

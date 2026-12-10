@@ -28,11 +28,7 @@ dynamic = ["version"]
 dependencies = [
   "numba>=0.57",   # indexing only: graph bisection (bp.py) on the CPU, multithreaded
   "numpy",
-  "pandas",
-  "pyarrow",
   "npids>=1.1.0",
-  "python-terrier>=0.13",
-  "pyterrier-alpha>=0.16",
 ]
 
 [project.urls]
@@ -40,10 +36,11 @@ Repository = "https://github.com/seanmacavaney/flash-retr"
 Issues = "https://github.com/seanmacavaney/flash-retr/issues"
 
 [project.optional-dependencies]
+pyterrier = ["python-terrier>=0.13", "pyterrier-alpha>=0.16", "pandas", "pyarrow"]   # DataFrame transform, pipelines, from_hf / to_hf
 nvrtc = ["nvidia-cuda-nvrtc-cu12"]
 opencl = ["pyopencl"]
 metal = ["pyobjc-framework-Metal"]
-test = ["pytest"]
+test = ["pytest", "flash-retr[pyterrier]"]
 
 [tool.setuptools.dynamic]
 version = {attr = "flash_retr.__version__"}

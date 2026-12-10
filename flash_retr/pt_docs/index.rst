@@ -25,7 +25,9 @@ Installation
 .. code-block:: console
    :caption: Install ``flash-retr`` with ``pip``
 
-   pip install flash-retr
+   pip install "flash-retr[pyterrier]"
+
+The ``pyterrier`` extra is needed for use with PyTerrier (DataFrame retrieval, pipelines, ``from_hf`` / ``to_hf``).
 
 Building an index needs no GPU. Retrieval runs on one of the following backends, chosen automatically (CUDA or HIP
 when such a GPU is visible, otherwise OpenCL) or with the ``implementation`` option of
